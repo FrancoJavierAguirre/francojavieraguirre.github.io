@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prix — Caso de estudio · Franco Aguirre</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Nunito+Sans:ital,wght@0,400;0,700;1,600&amp;family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#080C1A}
+html{scroll-behavior:smooth}
+a{color:#8AA8FF;text-decoration:none}a:hover{color:#B9CCFF}
+.nav a{color:#D9DCE2;font-weight:500}.nav a:hover{color:#FFFFFF}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;box-sizing:border-box;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#2E5BFF;color:#FFFFFF}.btn-primary:hover{background:#4A72FF;color:#FFFFFF}
+.btn-ghost{background:rgba(255,255,255,0.06);color:#F2F0EB;border:1px solid rgba(255,255,255,0.14)}.btn-ghost:hover{background:rgba(255,255,255,0.12);color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);color:#C9CDD4;font-size:14px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(46,91,255,0.18);color:#B9CCFF;font-size:13px;font-weight:500;white-space:nowrap}
+.card{background:#0F1730;border:1px solid rgba(255,255,255,0.08);border-radius:24px;box-sizing:border-box}
+.kicker{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8AA8FF}
+.meta-l{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8E939C}
+.meta-v{font-size:15px;color:#E6E8EC;margin-top:4px}
+.h2{margin:12px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-0.025em;color:#FFFFFF}
+.lead{margin:0;color:#A7ABB4;font-size:18px;line-height:1.65}
+.next{color:#F2F0EB}.next:hover{color:#FFFFFF;border-color:rgba(46,91,255,0.6)}
+.shot{border-radius:0;background:transparent;border:0;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;max-width:100%}
+.shot img{height:440px;max-width:100%;width:auto;object-fit:contain;display:block}
+.comp{margin:0;border-radius:20px;background:#0F1730;border:1px solid rgba(255,255,255,0.08);padding:28px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:220px}
+.comp img{max-width:100%;height:auto;display:block}
+.comp figcaption{color:#8E939C}
+.inv{filter:invert(1) hue-rotate(180deg)}
+.vshot{border-radius:20px;background:transparent;padding:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;max-width:100%}
+/* hover: mismo borde que las cards de proyectos */
+.btn-primary{border:1px solid transparent}
+.btn:hover{border-color:rgba(46,91,255,0.6)}
+.proj:hover,.next:hover{border-color:rgba(46,91,255,0.6)}
+.zoom:hover{box-shadow:0 0 0 1px rgba(46,91,255,0.6)}
+[role="group"] a{border:1px solid transparent;box-sizing:border-box}
+[role="group"] a:hover{border-color:rgba(46,91,255,0.6)}
+.lb-close:hover{border-color:rgba(46,91,255,0.6)}
+</style>
+</helmet>
+<div id="top" style="min-height: 100vh; background: #080C1A; color: #F2F0EB; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(8,12,26,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; color: #F2F0EB">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">Franco Aguirre</span>
+</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="Main.dc.html#sobre-mi">Sobre mí</a>
+<a href="Main.dc.html#proyectos">Proyectos</a>
+<a href="Main.dc.html#experiencia">Experiencia</a>
+<a href="Main.dc.html#contacto">Contacto</a>
+</nav>
+<div role="group" aria-label="Idioma" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14)">
+<span aria-current="page" style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 36px; border-radius: 999px; background: #F2F0EB; color: #080C1A; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">ES</span>
+<a href="Prix-en.dc.html" lang="en" aria-label="English version" style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 36px; border-radius: 999px; color: #D9DCE2; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">EN</a>
+</div>
+</div>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<a href="Main.dc.html#proyectos" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; color: #A7ABB4; font-size: 15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+Volver a proyectos</a>
+<div class="kicker" style="margin-top: 16px">App calendario de carreras</div>
+<h1 style="margin: 0; display: flex; justify-content: center"><img src="./assets/404f8e565eb8d3d8525a402bb9c469c5.svg" alt="Prix" width="368" height="116" style="height: clamp(72px, 9vw, 116px); width: auto; max-width: 100%; display: block"></h1>
+<p class="lead" style="max-width: 680px">Una app mobile para seguir en un solo lugar el calendario de F1, NASCAR, WEC y otras categorías del motorsport, con un estilo moderno, espacioso y minimalista.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 48px; margin-top: 12px">
+<div><div class="meta-l">Rubro</div><div class="meta-v">Motorsport</div></div>
+<div><div class="meta-l">Rol</div><div class="meta-v">Diseñador UX/UI</div></div>
+<div><div class="meta-l">Plataforma</div><div class="meta-v">App móvil</div></div>
+<div><div class="meta-l">Herramientas</div><div class="meta-v">Figma · Photoshop · Illustrator</div></div>
+</div>
+<a class="btn btn-primary" href="https://www.figma.com/proto/oAzGXkJmFRtaJlcZSBuhwE/Race-Calendar-App-Prototipe?node-id=301-11912&amp;p=f&amp;viewport=1418%2C377%2C0.18&amp;t=bf1q9mDefvACOLxJ-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=301%3A11912&amp;page-id=1%3A4" target="_blank" rel="noopener" style="margin-top: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+Ver prototipo en Figma</a>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px">
+<div style="flex: 1 1 360px; display: flex; justify-content: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px"><img src="./assets/404f8e565eb8d3d8525a402bb9c469c5.svg" alt="" width="368" height="116" style="width: 100%; max-width: 368px; height: auto; display: block"><p style="margin: 0; font-family: 'Nunito Sans', sans-serif; font-weight: 600; font-style: italic; font-size: 32px; line-height: 1.2; color: #FFFFFF; text-align: center">Calendario de Carreras</p></div>
+</div>
+<div style="flex: 1 1 480px; display: flex; justify-content: center; align-items: flex-end; gap: 8px">
+<img src="./assets/d5341d4e425063a9695f0b2a0344e2a0.png" alt="Pantalla de inicio de Prix con las próximas carreras" style="width: 48%; max-width: 280px; height: auto; display: block">
+<img src="./assets/893934f9dba4a0569057044a56ab4be2.png" alt="Detalle del World Endurance Championship con sesiones del GP de Bahréin" style="width: 48%; max-width: 280px; height: auto; display: block">
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px">
+<div class="kicker">Sobre Prix</div>
+<h2 class="h2">Todo el calendario, a simple vista</h2>
+<p class="lead">Diseñada con un estilo moderno, espacioso y minimalista, permite encontrar la información necesaria rápidamente y a simple vista.</p>
+</div>
+<div style="flex: 1 1 480px; border-radius: 24px; padding: 24px; box-sizing: border-box; display: flex; justify-content: center">
+<video src="./assets/8ce9fa88f5859e45cb5642b1436e8a36.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: recorrido por el calendario de carreras de Prix" style="width: 100%; max-width: 320px; aspect-ratio: 416 / 832; height: auto; display: block; background: #080C1A"></video>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 48px">
+<div style="flex: 1 1 400px; display: flex; justify-content: center">
+<video src="./assets/b7db7c13d05f088a5cf1b7a607e6c8fa.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: búsqueda de un campeonato en Prix" style="width: 100%; max-width: 320px; aspect-ratio: 416 / 832; height: auto; display: block; background: #080C1A"></video>
+</div>
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px">
+<div class="kicker">El desafío</div>
+<h2 class="h2">Encontrar lo que uno busca</h2>
+<p class="lead">Las aplicaciones similares solo cubren carreras específicas, tienen diseños confusos y features innecesarias. A veces cuesta encontrar lo que uno necesita.</p>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div class="kicker">Research</div>
+<h2 class="h2" style="margin-bottom: 16px">Benchmark</h2>
+<p class="lead" style="max-width: 720px; margin-bottom: 40px">Analicé tres apps que los fanáticos ya usan para seguir carreras, para entender qué funciona y qué no.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: center; padding: 8px 0"><img src="./assets/9383055d11810fd7ee8d3106c367e7d5.png" alt="App iRacing Companion: lista de series de la semana" style="height: 420px; width: auto; max-width: 100%; display: block"></div>
+<div style="display: flex; align-items: center; gap: 14px"><img src="./assets/0f8a8bd0f1a7cd37f95112c56ce7f2de.png" alt="" width="48" height="48" style="width: 48px; height: 48px; display: block"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">iRacing Companion</h3></div>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">App oficial del simulador iRacing. Con un calendario y notificaciones avisa cuándo empieza la siguiente carrera virtual.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="font-size: 15px"><span style="color: #7FD6A0; font-weight: 600">Pro · Diseño.</span> <span style="color: #D9DCE2">Interfaz visual limpia que deja espacio entre los elementos.</span></div>
+<div style="font-size: 15px"><span style="color: #FF9A8A; font-weight: 600">Contra · Funcionalidad.</span> <span style="color: #D9DCE2">Toda la información es exclusiva del simulador.</span></div>
+</div>
+</div>
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: center; padding: 8px 0"><img src="./assets/df77c42ec47ee3b8717331547b46e550.png" alt="App Calendar Motorsport 2022: lista de próximas carreras" style="height: 420px; width: auto; max-width: 100%; display: block"></div>
+<div style="display: flex; align-items: center; gap: 14px"><img src="./assets/57e50694e9b62b86df6aa63f37a3fef0.png" alt="" width="48" height="48" style="width: 48px; height: 48px; display: block"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Calendar Motorsport 2022</h3></div>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Calendario de carreras simple que incluye la gran mayoría de los eventos más famosos y televisados.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="font-size: 15px"><span style="color: #7FD6A0; font-weight: 600">Pro · Funcionalidad.</span> <span style="color: #D9DCE2">Catálogo muy completo de eventos y filtro de carreras, aunque algo confuso.</span></div>
+<div style="font-size: 15px"><span style="color: #FF9A8A; font-weight: 600">Contra · Diseño.</span> <span style="color: #D9DCE2">Interfaz visual sobrecargada y elementos mal proporcionados.</span></div>
+</div>
+</div>
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: center; padding: 8px 0"><img src="./assets/b8272e921837ad9f0ef083d2201474da.png" alt="App Motorsport.com: horarios de las próximas sesiones" style="height: 420px; width: auto; max-width: 100%; display: block"></div>
+<div style="display: flex; align-items: center; gap: 14px"><img src="./assets/662cf7ccca19891b593fd519c35662e2.png" alt="" width="48" height="48" style="width: 48px; height: 48px; display: block"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Motorsport.com</h3></div>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">App de noticias y seguimiento de carreras, con calendario deportivo, resultados y posiciones de equipos y pilotos.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="font-size: 15px"><span style="color: #7FD6A0; font-weight: 600">Pro · Diseño y funcionalidad.</span> <span style="color: #D9DCE2">Interfaz balanceada y filtro de carreras fácil de usar.</span></div>
+<div style="font-size: 15px"><span style="color: #FF9A8A; font-weight: 600">Contra · Interfaz.</span> <span style="color: #D9DCE2">El orden de las fechas es confuso.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div class="kicker">Ideación</div>
+<h2 class="h2" style="margin-bottom: 16px">Del boceto a la alta fidelidad</h2>
+<p class="lead" style="max-width: 720px; margin-bottom: 40px">Cada pantalla clave pasó por cuatro etapas: boceto en papel, baja fidelidad, media fidelidad y alta fidelidad.</p>
+<div style="display: flex; flex-direction: column; gap: 24px">
+
+<div class="card" style="padding: 32px">
+<h3 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Inicio · Próximas carreras</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/46422871caa186ee567ca39b21118438.png" alt="Boceto en papel de la pantalla de inicio"></div><figcaption class="meta-l">Boceto</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/dbf65856960f6efdc4da343d857e7153.png" alt="Wireframe de baja fidelidad de la pantalla de inicio"></div><figcaption class="meta-l">Baja fidelidad</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/e7223211f2aa699d43e5f48de6263077.png" alt="Media fidelidad de la pantalla de inicio con carreras de Suzuka, Red Bull Ring y Daytona"></div><figcaption class="meta-l">Media fidelidad</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="vshot"><video src="./assets/c8c53741b19bc890591fbc12dad42df3.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: nuevo filtro de campeonatos en Prix" style="height: 440px; width: auto; max-width: 100%; aspect-ratio: 416 / 832; height: auto; display: block; background: #0F1730"></video></div><figcaption class="meta-l">Alta fidelidad</figcaption></figure>
+</div>
+</div>
+
+<div class="card" style="padding: 32px">
+<h3 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Detalle de campeonato</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/3fc201bc75f77836e159bfb83313d1c0.png" alt="Boceto en papel del detalle de Fórmula 1"></div><figcaption class="meta-l">Boceto</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/53c9503f12e3fdccd0ee2d3129b5a699.png" alt="Wireframe de baja fidelidad del detalle de campeonato"></div><figcaption class="meta-l">Baja fidelidad</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/daca290edf850bb2f7e35a5317fa2cdd.png" alt="Media fidelidad del detalle de Fórmula 1 con sesiones del GP de Austria"></div><figcaption class="meta-l">Media fidelidad</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="vshot"><video src="./assets/71a32d819a4a286a902cfd6f84ed9e7c.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: búsqueda de un campeonato en Prix" style="height: 440px; width: auto; max-width: 100%; aspect-ratio: 416 / 832; height: auto; display: block; background: #0F1730"></video></div><figcaption class="meta-l">Alta fidelidad</figcaption></figure>
+</div>
+</div>
+
+<div class="card" style="padding: 32px">
+<h3 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Calendario mensual</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/5cf9ae86803b57fc665db3f6bf94f8fc.png" alt="Boceto en papel del calendario mensual"></div><figcaption class="meta-l">Boceto</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/b9202b190acd63e79f50ade84d211c88.png" alt="Wireframe de baja fidelidad del calendario mensual"></div><figcaption class="meta-l">Baja fidelidad</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="shot"><img src="./assets/e612c312581a32a819aee2fea3149e30.png" alt="Media fidelidad del calendario mensual de septiembre con eventos marcados"></div><figcaption class="meta-l">Media fidelidad</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div class="vshot"><video src="./assets/d61127a238cc223ee24e342225fcd857.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: recorrido por el calendario de carreras de Prix" style="height: 440px; width: auto; max-width: 100%; aspect-ratio: 416 / 832; height: auto; display: block; background: #0F1730"></video></div><figcaption class="meta-l">Alta fidelidad</figcaption></figure>
+</div>
+</div>
+
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 320px; display: flex; justify-content: center">
+<img src="./assets/a331ddfb1a02cdd38a64e3e19a28df8b.png" alt="Calendario iterado: barra superior con mes, búsqueda y filtros, logos de campeonatos y calendario con eventos marcados en rojo" style="width: 100%; max-width: 390px; height: auto; display: block">
+</div>
+<div style="flex: 2 1 480px; display: flex; flex-direction: column; gap: 20px">
+<div class="kicker">Iteraciones</div>
+<h2 class="h2">Un calendario más claro</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 16px; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #8AA8FF">01</span><span style="color: #D9DCE2">Se agregó una función para volver al día actual.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #8AA8FF">02</span><span style="color: #D9DCE2">El filtrado de eventos es más simple y el scroll horizontal de campeonatos, más intuitivo.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #8AA8FF">03</span><span style="color: #D9DCE2">Se sumó una fila más de fechas al calendario.</span></li>
+</ul>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div class="kicker">Resultado</div>
+<h2 class="h2" style="margin-bottom: 16px">Diseño final</h2>
+<p class="lead" style="max-width: 720px; margin-bottom: 40px">Pantallas finales de Prix con el estilo visual aplicado.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><video src="./assets/d81cba945b7884b2dc4615a7f5ec76e5.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: resultados y circuito detallado" style="width: 100%; max-width: 320px; aspect-ratio: 416 / 832; height: auto; display: block; background: #080C1A"></video><figcaption class="meta-l">Resultados y circuito</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><video src="./assets/bc27c912de1765554e05dc99b32027e0.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: carreras previas y posiciones" style="width: 100%; max-width: 320px; aspect-ratio: 416 / 832; height: auto; display: block; background: #080C1A"></video><figcaption class="meta-l">Carreras previas y posiciones</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><video src="./assets/3e9ac82333525c083724dc53676b9f3d.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-label="Video: detalles del auto" style="width: 100%; max-width: 320px; aspect-ratio: 416 / 832; height: auto; display: block; background: #080C1A"></video><figcaption class="meta-l">Detalles del auto</figcaption></figure>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div class="kicker">Componentes</div>
+<h2 class="h2" style="margin-bottom: 40px">UI Kit</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px">
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 8px">
+<div class="meta-l">Tipografía principal</div>
+<div style="font-family: 'Nunito Sans', sans-serif; font-weight: 700; font-size: 64px; line-height: 1.1; color: #FFFFFF">Aa</div>
+<div style="font-family: 'Nunito Sans', sans-serif; font-size: 20px; color: #D9DCE2">Nunito Sans</div>
+</div>
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 8px">
+<div class="meta-l">Tipografía de fechas</div>
+<div style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 64px; line-height: 1.1; color: #FFFFFF">31</div>
+<div style="font-family: 'Poppins', sans-serif; font-size: 20px; color: #D9DCE2">Poppins</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<figure class="comp" style="grid-column: 1 / -1"><img src="./assets/76ee2fd0d839b2589b362dbb82b76e09.png" alt="Componente barra superior: iteración de campeonatos a mes con búsqueda y logos de categorías"><figcaption class="meta-l">Barra superior</figcaption></figure>
+<figure class="comp"><img src="./assets/9807730761a4a10d3a5f852697ecb62d.png" alt="Componente calendario mensual, antes y después"><figcaption class="meta-l">Calendario</figcaption></figure>
+<figure class="comp"><img src="./assets/324c8252903432f06dca75535219cadc.png" alt="Componente card de sesión: Red Bull Ring, GP Austria"><figcaption class="meta-l">Card de sesión</figcaption></figure>
+<figure class="comp"><img src="./assets/39ab4757f30edb8a4dd0e17eb929ae64.png" alt="Componente banner de mes con bandera a cuadros"><figcaption class="meta-l">Banner de mes</figcaption></figure>
+<figure class="comp"><img class="inv" src="./assets/a410f77282cfcbfb397d8fdeacc05ed9.png" alt="Componente divisor de día"><figcaption class="meta-l">Divisor de día</figcaption></figure>
+<figure class="comp"><img src="./assets/bf046b535b59a1ce4eb96e432c5491dc.png" alt="Componente barra de búsqueda"><figcaption class="meta-l">Búsqueda</figcaption></figure>
+<figure class="comp"><img class="inv" src="./assets/e4f0e39e26aae441f7aec87a76b20279.png" alt="Set de íconos de la app"><figcaption class="meta-l">Íconos</figcaption></figure>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<div class="kicker">Prototipo</div>
+<h2 class="h2">Probá la app vos mismo</h2>
+<p class="lead" style="max-width: 620px">El prototipo interactivo en Figma recorre el calendario, el filtrado por campeonato y el detalle de cada carrera.</p>
+<a class="btn btn-primary" href="https://www.figma.com/proto/oAzGXkJmFRtaJlcZSBuhwE/Race-Calendar-App-Prototipe?node-id=301-11912&amp;p=f&amp;viewport=1418%2C377%2C0.18&amp;t=bf1q9mDefvACOLxJ-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=301%3A11912&amp;page-id=1%3A4" target="_blank" rel="noopener" style="margin-top: 16px; min-height: 56px; padding: 0 32px; font-size: 17px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+Abrir prototipo en Figma</a>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 96px">
+<div class="meta-l" style="margin-bottom: 16px">Siguiente proyecto</div>
+<a class="card next" href="Inspire.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; overflow: hidden">
+<img src="./assets/ebcaf28ca7d89ace04a5b53a24953311.jpg" alt="Portada del proyecto iNSPIRE" style="flex: 1 1 360px; width: 100%; max-width: 100%; height: 220px; object-fit: cover; display: block; min-width: 0; background: #FFFFFF">
+<div style="flex: 1 1 360px; padding: 32px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px">iNSPIRE · App iOS para inspectores</span>
+<span style="color: #8AA8FF; font-weight: 600; font-size: 15px">Ver caso de estudio →</span>
+</div>
+</a>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-ghost" href="Main.dc.html#proyectos">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+Volver a proyectos</a>
+<a class="btn btn-ghost" href="https://www.behance.net/gallery/154032321/Prix-App-Calendario-de-Carreras" target="_blank" rel="noopener">Ver en Behance</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8E939C">
+<span>© 2026 Franco Aguirre — Diseñador UX/UI · Córdoba, Argentina</span>
+<span>Diseñado y construido con criterio e IA.</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8400}}'>
+class Component extends DCLogic {
+componentDidMount() {
+try {
+var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
+var start = function (v) { v.muted = true; v.defaultMuted = true; var p = v.play(); if (p && p.catch) p.catch(function () { setTimeout(function () { v.play().catch(function () {}); }, 600); }); };
+if ('IntersectionObserver' in window) {
+var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (e.target.readyState === 0) e.target.load(); start(e.target); } else { e.target.pause(); } }); }, { rootMargin: '200px 0px' });
+vids.forEach(function (v) { v.muted = true; io.observe(v); });
+this._io = io;
+} else { vids.forEach(start); }
+} catch (e) {}
+}
+componentWillUnmount() { if (this._io) this._io.disconnect(); }
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

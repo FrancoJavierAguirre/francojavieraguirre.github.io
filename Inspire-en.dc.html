@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iNSPIRE — Case study · Franco Aguirre</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#080C1A}
+html{scroll-behavior:smooth}
+a{color:#8AA8FF;text-decoration:none}a:hover{color:#B9CCFF}
+.nav a{color:#D9DCE2;font-weight:500}.nav a:hover{color:#FFFFFF}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;box-sizing:border-box;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#2E5BFF;color:#FFFFFF}.btn-primary:hover{background:#4A72FF;color:#FFFFFF}
+.btn-ghost{background:rgba(255,255,255,0.06);color:#F2F0EB;border:1px solid rgba(255,255,255,0.14)}.btn-ghost:hover{background:rgba(255,255,255,0.12);color:#FFFFFF}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);color:#C9CDD4;font-size:14px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:rgba(46,91,255,0.18);color:#B9CCFF;font-size:13px;font-weight:500;white-space:nowrap}
+.card{background:#0F1730;border:1px solid rgba(255,255,255,0.08);border-radius:24px;box-sizing:border-box}
+.kicker{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#8AA8FF}
+.meta-l{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8E939C}
+.meta-v{font-size:15px;color:#E6E8EC;margin-top:4px}
+.h2{margin:12px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-0.025em;color:#FFFFFF}
+.lead{margin:0;color:#A7ABB4;font-size:18px;line-height:1.65}
+.next{color:#F2F0EB}.next:hover{color:#FFFFFF;border-color:rgba(46,91,255,0.6)}
+/* hover: mismo borde que las cards de proyectos */
+.btn-primary{border:1px solid transparent}
+.btn:hover{border-color:rgba(46,91,255,0.6)}
+.proj:hover,.next:hover{border-color:rgba(46,91,255,0.6)}
+.zoom:hover{box-shadow:0 0 0 1px rgba(46,91,255,0.6)}
+[role="group"] a{border:1px solid transparent;box-sizing:border-box}
+[role="group"] a:hover{border-color:rgba(46,91,255,0.6)}
+.lb-close:hover{border-color:rgba(46,91,255,0.6)}
+</style>
+</helmet>
+<div id="top" style="min-height: 100vh; background: #080C1A; color: #F2F0EB; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(8,12,26,0.82); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main-en.dc.html" style="display: flex; align-items: center; gap: 12px; color: #F2F0EB">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">Franco Aguirre</span>
+</a>
+<nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="Main-en.dc.html#sobre-mi">About</a>
+<a href="Main-en.dc.html#proyectos">Projects</a>
+<a href="Main-en.dc.html#experiencia">Experience</a>
+<a href="Main-en.dc.html#contacto">Contact</a>
+</nav>
+<div role="group" aria-label="Language" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14)">
+<a href="Inspire.dc.html" lang="es" aria-label="Versión en español" style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 36px; border-radius: 999px; color: #D9DCE2; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">ES</a>
+<span aria-current="page" style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 36px; border-radius: 999px; background: #F2F0EB; color: #080C1A; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">EN</span>
+</div>
+</div>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+<a href="Main-en.dc.html#proyectos" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; color: #A7ABB4; font-size: 15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+Back to projects</a>
+<div class="kicker" style="margin-top: 16px">Housing inspection ecosystem in the US</div>
+<h1 style="margin: 0; display: flex; justify-content: center"><img src="./assets/2762ba72abe3cd4e06f330356684ab84.png" alt="iNSPIRE" style="height: clamp(56px, 7vw, 88px); width: auto; max-width: 100%; box-sizing: content-box; padding: 24px 40px; background: #FFFFFF; border-radius: 24px; display: block"></h1>
+<p class="lead" style="max-width: 680px">End-to-end redesign of the iOS app inspectors use to verify that tenants live in good conditions, adapted to the government’s new inspection protocol.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 48px; margin-top: 12px">
+<div><div class="meta-l">Company</div><div class="meta-v">Gilson Housing Partners</div></div>
+<div><div class="meta-l">Industry</div><div class="meta-v">PropTech · Government</div></div>
+<div><div class="meta-l">Role</div><div class="meta-v">UX/UI Designer</div></div>
+<div><div class="meta-l">Platform</div><div class="meta-v">iOS</div></div>
+</div>
+<a class="btn btn-primary" href="https://www.figma.com/proto/WTs8VVBSpVm8MN6Ki0EbyI/Drafts?node-id=1292-16602&amp;viewport=1132%2C-1560%2C0.23&amp;t=idrBNwml8uDzW7XM-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1292%3A16602&amp;show-proto-sidebar=1&amp;page-id=1291%3A2" target="_blank" rel="noopener" style="margin-top: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+View Figma prototype</a>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 0">
+<div style="border-radius: 32px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #FFFFFF">
+<img src="./assets/ebcaf28ca7d89ace04a5b53a24953311.jpg" alt="iNSPIRE: your inspection sidekick, with app screens" style="width: 100%; aspect-ratio: 1483 / 1000; object-fit: cover; display: block">
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 3 1 480px; display: flex; flex-direction: column; gap: 20px">
+<div class="kicker">About Gilson</div>
+<h2 class="h2">“Transforming the lives of the residents we serve”</h2>
+<p class="lead">Gilson Housing Partners offers software solutions to US Housing Authorities and their residents. A Housing Authority is a government entity in each state that provides financial support to low-income people so they can obtain a home.</p>
+<p class="lead">The company helps residents verify their status to keep receiving those benefits, helps Housing Authorities keep track of it, and supports home inspections and maintenance.</p>
+</div>
+<div style="flex: 2 1 320px; border-radius: 24px; background: #FFFFFF; padding: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<img src="./assets/2fe9b9c9789e1a0f98c01dd279ca0ca5.png" alt="Gilson Housing Partners logo" style="width: 100%; max-width: 360px; height: auto; display: block">
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 48px">
+<div style="flex: 2 1 320px; border-radius: 24px; background: #FFFFFF; padding: 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<img src="./assets/86f7b399832e511e2cb9b5d4b7ca2b9c.png" alt="NSPIRE logo, National Standards for the Physical Inspection of Real Estate" style="width: 100%; max-width: 380px; height: auto; display: block">
+</div>
+<div style="flex: 3 1 480px; display: flex; flex-direction: column; gap: 20px">
+<div class="kicker">Context</div>
+<h2 class="h2">A new inspection protocol</h2>
+<p class="lead">To ensure residents live in healthy conditions, their homes must be inspected. Until then, inspections were governed by different protocols that led to ambiguous judgments among inspectors.</p>
+<p class="lead">The US Department of Housing and Urban Development proposed a new approach to defining and assessing housing quality: <strong style="color: #F2F0EB">NSPIRE</strong>, the National Standards for the Physical Inspection of Real Estate.</p>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 820px">
+<div class="kicker">The problem</div>
+<h2 class="h2">New rules, new app</h2>
+<p class="lead">Inspectors used an app to verify that tenants live, or will live, in good conditions. But that app, HQS, was built on the old protocols.</p>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div>
+<img src="./assets/80b615124580da27a26bd639f19346ae.png" alt="The previous app, HQS: inspection list and kitchen form" style="width: 100%; height: auto; display: block">
+</div>
+<figcaption style="font-size: 14px; color: #8E939C">The previous app (HQS), built on the old protocol.</figcaption>
+</figure>
+<div class="card" style="padding: 32px; border-color: rgba(46,91,255,0.5); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: baseline">
+<div class="kicker" style="flex: 0 0 auto">Goal</div>
+<p style="margin: 0; flex: 1 1 480px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.35; color: #FFFFFF">Develop a mobile app for inspectors to record deficiencies tenants may have in their homes, following the NSPIRE standard.</p>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap; gap: 24px">
+<div class="card" style="flex: 1 1 440px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div class="kicker">The challenge</div>
+<h2 class="h2" style="font-size: 32px">Inspector pain points</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 16px; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #8AA8FF">01</span><span style="color: #D9DCE2">Adapting to the new protocol.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #8AA8FF">02</span><span style="color: #D9DCE2">Not getting lost on the way to the house.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #8AA8FF">03</span><span style="color: #D9DCE2">Avoiding inspecting the wrong place.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #8AA8FF">04</span><span style="color: #D9DCE2">Being used to the old app’s flow.</span></li>
+</ol>
+</div>
+<div class="card" style="flex: 1 1 440px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div class="kicker">My role</div>
+<h2 class="h2" style="font-size: 32px">UX/UI Design</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 16px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E5BFF; flex: 0 0 auto; transform: translateY(-2px)"></span><span style="color: #D9DCE2">Redesigned the old app with the new standards in mind.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E5BFF; flex: 0 0 auto; transform: translateY(-2px)"></span><span style="color: #D9DCE2">Created inspector user personas.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E5BFF; flex: 0 0 auto; transform: translateY(-2px)"></span><span style="color: #D9DCE2">Ran interviews and usability tests with inspectors.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E5BFF; flex: 0 0 auto; transform: translateY(-2px)"></span><span style="color: #D9DCE2">Iterated on designs.</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E5BFF; flex: 0 0 auto; transform: translateY(-2px)"></span><span style="color: #D9DCE2">Built high-fidelity wireframes and prototypes.</span></li>
+</ul>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px">
+<div class="meta-l">Team</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip">Front-end</span><span class="chip">Back-end</span><span class="chip">Marketing</span><span class="chip">Clients and stakeholders</span></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div class="kicker">Process</div>
+<h2 class="h2" style="margin-bottom: 40px">From research to design system</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; color: #8AA8FF">01 · Research</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #FFFFFF">Understanding the inspector</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Qualitative interviews with inspectors, user personas and empathy maps.</p>
+</div>
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; color: #8AA8FF">02 · Structure</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #FFFFFF">Organizing the flow</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Information architecture, user flows and task flows based on the new protocol.</p>
+</div>
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; color: #8AA8FF">03 · Validate</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #FFFFFF">Test and iterate</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Usability testing with mid-fidelity prototypes, then iteration to high fidelity.</p>
+</div>
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; color: #8AA8FF">04 · Scale</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: #FFFFFF">Design system and delivery</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Figma design system built with atomic design, plus testing in TestFlight and production.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div class="kicker">The solution</div>
+<h2 class="h2" style="margin-bottom: 16px">One ecosystem, three products</h2>
+<p class="lead" style="max-width: 720px; margin-bottom: 40px">The iOS app was the core of the project, but the ecosystem also serves the people who manage the data and the tenants.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 380px; border-radius: 24px; overflow: hidden; background: #FFFFFF; min-height: 520px; position: relative">
+<img src="./assets/2e9871225466a9540b075253a473b9a0.jpg" alt="iNSPIRE screens: daily inspection list with addresses, times and route" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block">
+</div>
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span class="tag" style="align-self: flex-start">iOS app · Inspectors</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">End-to-end redesign</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Daily inspections with address, time and map route, NSPIRE deficiency logging, photos, comments and signatures.</p>
+</div>
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span class="tag" style="align-self: flex-start">Web portal · Admin</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Data and official reports</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Manages the data the app generates, including the official report for each inspection.</p>
+</div>
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span class="tag" style="align-self: flex-start">Android app · Tenants</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Visual and UX redesign</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">A refreshed experience for the residents in the program.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div style="border-radius: 32px; background: #0F1730; border: 1px solid rgba(255,255,255,0.08); padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 16px">
+<div class="kicker">Prototype</div>
+<h2 class="h2">Try the app yourself</h2>
+<p class="lead">The interactive Figma prototype walks through the inspector’s flow, from the inspection list to logging and signing.</p>
+</div>
+<a class="btn btn-primary" href="https://www.figma.com/proto/WTs8VVBSpVm8MN6Ki0EbyI/Drafts?node-id=1292-16602&amp;viewport=1132%2C-1560%2C0.23&amp;t=idrBNwml8uDzW7XM-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=1292%3A16602&amp;show-proto-sidebar=1&amp;page-id=1291%3A2" target="_blank" rel="noopener" style="min-height: 56px; padding: 0 32px; font-size: 17px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+Open Figma prototype</a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0">
+<div class="kicker">Results</div>
+<h2 class="h2" style="margin-bottom: 40px">Faster inspections, fewer errors</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2E5BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9 2h6"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Less time per inspection</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">A flow organized around the new protocol cut inspection times.</p>
+</div>
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2E5BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Fewer data-entry errors</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">Fewer errors when entering housing data and photos.</p>
+</div>
+<div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2E5BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF">Aligned with NSPIRE</h3>
+<p style="margin: 0; color: #A7ABB4; font-size: 15px">The app is ready for the new national inspection standard.</p>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 96px">
+<div class="meta-l" style="margin-bottom: 16px">Next project</div>
+<a class="card next" href="https://francojavieraguirre.github.io/iRacing-Redesign/en/index.html" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; align-items: center; overflow: hidden">
+<img src="./assets/bb077fbcb6e9dd150f77caa038939329.jpg" alt="iRacing UX/UI redesign cover" style="flex: 1 1 360px; width: 100%; max-width: 100%; height: 220px; object-fit: cover; display: block; min-width: 0">
+<div style="flex: 1 1 360px; padding: 32px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px">iRacing UX/UI redesign</span>
+<span style="color: #8AA8FF; font-weight: 600; font-size: 15px">View the redesigned site →</span>
+</div>
+</a>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn btn-ghost" href="Main-en.dc.html#proyectos">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+Back to projects</a>
+<a class="btn btn-ghost" href="https://www.behance.net/gallery/217727591/iNSPIRE" target="_blank" rel="noopener">View on Behance</a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.08)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8E939C">
+<span>© 2026 Franco Aguirre — UX/UI Designer · Córdoba, Argentina</span>
+<span>Designed and built with judgment and AI.</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
